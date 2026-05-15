@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siddhi Portfolio</title>
+<style>
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    color:white;
+    padding-top:70px;
+
+    background: linear-gradient(-45deg,#1a2a6c,#b21f1f,#fdbb2d,#0f2027);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0%}
+    50%{background-position:100%}
+    100%{background-position:0%}
+}
+
+/* NAVBAR */
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    height:60px;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(10px);
+    z-index:999;
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    height:100%;
+    padding:0 8%;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#00f7ff;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+
+.nav-links a{
+    cursor:pointer;
+    color:white;
+    text-decoration:none;
+}
+
+.nav-links a:hover{
+    color:#00f7ff;
+}
+
+.menu-toggle{
+    display:none;
+    font-size:26px;
+    cursor:pointer;
+}
+
+/* SECTIONS */
+.section{
+    display:none;
+    margin:30px auto;
+    padding:40px;
+    max-width:900px;
+    text-align:center;
+
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.section.active{
+    display:block;
+}
+
+/* ABOUT */
+#about img{
+    width:150px;
+    border-radius:50%;
+    margin-bottom:15px;
+}
+
+/* SOCIAL ICONS */
+.social-icons{
+    margin-top:20px;
+}
+
+.social-icons a{
+    display:inline-block;
+    margin:10px;
+    font-size:28px;
+    color:white;
+    transition:0.3s;
+}
+
+.social-icons a:hover{
+    transform:scale(1.2);
+}
+
+.fa-whatsapp:hover{color:#25D366;}
+.fa-linkedin:hover{color:#0077b5;}
+.fa-github:hover{color:#ccc;}
+.fa-youtube:hover{color:#ff0000;}
+
+/* EDUCATION */
+.edu-cards{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.card{
+    padding:20px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    background:rgba(56, 74, 75, 0.2);
+}
+
+/* SKILLS */
+.progress{
+    background:rgba(255,255,255,0.2);
+    height:10px;
+    border-radius:5px;
+    margin-bottom:15px;
+}
+
+.bar{
+    height:10px;
+    background:#00f7ff;
+    border-radius:5px;
+}
+
+/* CONTACT */
+form{
+    display:flex;
+    flex-direction:column;
+}
+
+input, textarea{
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+}
+
+button{
+    padding:12px;
+    border:none;
+    border-radius:20px;
+    background:#00f7ff;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#00c3cc;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .menu-toggle{display:block;}
+
+    .nav-links{
+        position:absolute;
+        top:60px;
+        right:10px;
+        background:black;
+        flex-direction:column;
+        padding:15px;
+        display:none;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+}
+</style>
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">Portfolio</div>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+        <ul class="nav-links" id="nav">
+            <li><a onclick="showSection('about')">About</a></li>
+            <li><a onclick="showSection('education')">Education</a></li>
+            <li><a onclick="showSection('skills')">Skills</a></li>
+            <li><a onclick="showSection('contact')">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="section active">
+    <img src="https://img.freepik.com/premium-vector/woman-profile-cartoon_18591-58480.jpg" alt="My Image">
+    <h2>Siddhi Zamare</h2>
+    <p>First year Computer Engineering student passionate about coding.</p>
+
+    <!-- SOCIAL ICONS -->
+    <div class="social-icons">
+        <a href="https://wa.me/917820854153" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.linkedin.com/in/" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://github.com/Siddhi-Zamare" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://youtube.com/
+" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="section">
+    <h2>Education</h2>
+    <div class="edu-cards">
+        <div class="card">MHT-CET<br>93 percentile</div>
+        <div class="card">10th<br>96%</div>
+        <div class="card">12th<br>80%</div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+    <h2>Skills</h2>
+
+    <p>Python</p><div class="progress"><div class="bar" style="width:75%"></div></div>
+    <p>C</p><div class="progress"><div class="bar" style="width:85%"></div></div>
+    <p>HTML</p><div class="progress"><div class="bar" style="width:80%"></div></div>
+    <p>CSS</p><div class="progress"><div class="bar" style="width:70%"></div></div>
+    <p>Linux</p><div class="progress"><div class="bar" style="width:75%"></div></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+    <h2>Contact Me</h2>
+
+    <form action="https://formsubmit.co/siddhizamare@gmail.com" method="POST">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_subject" value="New Portfolio Message!">
+
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<script>
+function toggleMenu(){
+    document.getElementById("nav").classList.toggle("active");
+}
+
+function showSection(id){
+    const sections = document.querySelectorAll(".section");
+    sections.forEach(sec => sec.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+</script>
+
+</body>
+</html>
